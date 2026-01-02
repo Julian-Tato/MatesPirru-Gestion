@@ -1,0 +1,141 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="Presentacion.SiteMaster" %>
+
+<!DOCTYPE html>
+
+<html lang="es" class="light"> <head runat="server">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> - Mates Arg</title>
+
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/bundles/modernizr") %>
+    </asp:PlaceHolder>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+
+    <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec7f13",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221910",
+                    },
+                    fontFamily: {
+                        "display": ["Work Sans", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#181411] font-display overflow-hidden">
+    
+    <form runat="server" class="h-screen w-full flex">
+        
+        <asp:ScriptManager runat="server">
+            <Scripts>
+                <%--ScriptManager Scripts (Mantenemos los originales)--%>
+                <asp:ScriptReference Name="MsAjaxBundle" />
+                <asp:ScriptReference Name="jquery" />
+                <asp:ScriptReference Name="WebForms.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebForms.js" />
+                <asp:ScriptReference Name="WebUIValidation.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebUIValidation.js" />
+                <asp:ScriptReference Name="MenuStandards.js" Assembly="System.Web" Path="~/Scripts/WebForms/MenuStandards.js" />
+                <asp:ScriptReference Name="GridView.js" Assembly="System.Web" Path="~/Scripts/WebForms/GridView.js" />
+                <asp:ScriptReference Name="DetailsView.js" Assembly="System.Web" Path="~/Scripts/WebForms/DetailsView.js" />
+                <asp:ScriptReference Name="TreeView.js" Assembly="System.Web" Path="~/Scripts/WebForms/TreeView.js" />
+                <asp:ScriptReference Name="WebParts.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebParts.js" />
+                <asp:ScriptReference Name="Focus.js" Assembly="System.Web" Path="~/Scripts/WebForms/Focus.js" />
+                <asp:ScriptReference Name="WebFormsBundle" />
+            </Scripts>
+        </asp:ScriptManager>
+
+        <aside class="flex w-64 flex-col border-r border-[#e6e0db] bg-white dark:bg-[#1a120b] shrink-0 overflow-y-auto">
+            <div class="p-6 flex flex-col h-full justify-between">
+                <div class="flex flex-col gap-8">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-center bg-no-repeat bg-cover rounded-xl size-10 shadow-sm bg-gray-200"></div>
+                        <div class="flex flex-col">
+                            <h1 class="text-[#181411] dark:text-white text-lg font-bold leading-none">Mates Arg</h1>
+                            <p class="text-[#897561] text-xs font-medium mt-1">Gestión de Stock</p>
+                        </div>
+                    </div>
+                    
+                    <nav class="flex flex-col gap-2">
+                        <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary transition-colors" href='<%= ResolveUrl("~/Default.aspx") %>'>
+                            <span class="material-symbols-outlined text-primary">dashboard</span>
+                            <span class="text-sm font-semibold">Dashboard</span>
+                        </a>
+                        <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#5a4e44] dark:text-[#a09080] hover:bg-[#f4f2f0] dark:hover:bg-[#2c241b] transition-colors group" href='<%= ResolveUrl("~/Inventario.aspx") %>'>
+                            <span class="material-symbols-outlined group-hover:text-[#181411] dark:group-hover:text-white transition-colors">inventory_2</span>
+                            <span class="text-sm font-medium group-hover:text-[#181411] dark:group-hover:text-white transition-colors">Inventario</span>
+                        </a>
+                        <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#5a4e44] dark:text-[#a09080] hover:bg-[#f4f2f0] dark:hover:bg-[#2c241b] transition-colors group" href='<%= ResolveUrl("~/Pedidos.aspx") %>'>
+                            <span class="material-symbols-outlined group-hover:text-[#181411] dark:group-hover:text-white transition-colors">shopping_cart</span>
+                            <span class="text-sm font-medium group-hover:text-[#181411] dark:group-hover:text-white transition-colors">Pedidos</span>
+                        </a>
+                    </nav>
+                </div>
+                
+                <div class="flex items-center gap-3 px-3 py-3 border-t border-[#e6e0db] dark:border-[#3a3025]">
+                    <div class="bg-center bg-no-repeat bg-cover rounded-full size-9 border-2 border-white dark:border-[#221910] shadow-sm bg-gray-300"></div>
+                    <div class="flex flex-col overflow-hidden">
+                        <asp:Label ID="lblUsuarioMaster" runat="server" CssClass="text-[#181411] dark:text-white text-sm font-medium truncate" Text="Usuario"></asp:Label>
+                        <p class="text-[#897561] text-xs truncate">Admin</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="flex-1 flex flex-col h-full overflow-hidden bg-background-light dark:bg-background-dark relative">
+            
+            <header class="flex items-center justify-between px-8 py-5 bg-white dark:bg-[#1a120b] border-b border-[#e6e0db] dark:border-[#3a3025] shrink-0 sticky top-0 z-20">
+                <h2 class="text-[#181411] dark:text-white text-xl font-bold leading-tight">Panel de Control</h2>
+                <div class="flex items-center gap-6">
+                    <div class="relative group hidden md:block">
+                        <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                            <span class="material-symbols-outlined text-[#897561] text-[20px]">search</span>
+                        </div>
+                        <asp:TextBox ID="txtBuscarMaster" runat="server" CssClass="block w-64 p-2.5 pl-10 text-sm text-gray-900 border border-transparent rounded-lg bg-[#f4f2f0] dark:bg-[#2c241b] dark:text-white focus:ring-primary focus:border-primary focus:bg-white dark:focus:bg-[#3a3025] transition-all placeholder-[#897561]" placeholder="Buscar..."></asp:TextBox>
+                    </div>
+                    
+                    <button type="button" class="relative p-2 text-[#5a4e44] dark:text-[#a09080] hover:text-primary dark:hover:text-primary transition-colors">
+                        <span class="material-symbols-outlined">notifications</span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="flex-1 overflow-y-auto p-8">
+                <asp:ContentPlaceHolder ID="MainContent" runat="server">
+                    </asp:ContentPlaceHolder>
+            </div>
+
+            <footer class="p-4 text-center text-xs text-[#897561]">
+                <p>&copy; <%: DateTime.Now.Year %> - Mates Arg Gestión</p>
+            </footer>
+
+        </main>
+    </form>
+    
+    <asp:PlaceHolder runat="server">
+        <%: Scripts.Render("~/Scripts/bootstrap.js") %>
+    </asp:PlaceHolder>
+</body>
+</html>

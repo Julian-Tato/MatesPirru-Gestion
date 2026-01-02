@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36811.4 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Presentacion", "Presentacion\Presentacion.csproj", "{CCB59816-D488-4B62-9F97-2D313121B3DC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Dominio", "Dominio\Dominio.csproj", "{004F3054-0FF0-4BF3-B154-81AEF89731E3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Negocio", "Negocio\Negocio.csproj", "{6C4D0079-B3B1-4D5A-A804-EA0D92FB1FBB}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{CCB59816-D488-4B62-9F97-2D313121B3DC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CCB59816-D488-4B62-9F97-2D313121B3DC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CCB59816-D488-4B62-9F97-2D313121B3DC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CCB59816-D488-4B62-9F97-2D313121B3DC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{004F3054-0FF0-4BF3-B154-81AEF89731E3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{004F3054-0FF0-4BF3-B154-81AEF89731E3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{004F3054-0FF0-4BF3-B154-81AEF89731E3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{004F3054-0FF0-4BF3-B154-81AEF89731E3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6C4D0079-B3B1-4D5A-A804-EA0D92FB1FBB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6C4D0079-B3B1-4D5A-A804-EA0D92FB1FBB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6C4D0079-B3B1-4D5A-A804-EA0D92FB1FBB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6C4D0079-B3B1-4D5A-A804-EA0D92FB1FBB}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {AB8198A3-E39E-4FA6-98E8-8848F28F0D8E}
+	EndGlobalSection
+EndGlobal
